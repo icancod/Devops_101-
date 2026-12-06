@@ -18,3 +18,8 @@ docker build -t my-first-app .
 docker run -d --name app1 -p 5000:5000 my-first-app
 ```
 Notice the second build is much faster. Why? (Hint: layers and caching.)
+
+When you finish, free the port for the next lab:
+```bash
+docker rm -f app1
+```

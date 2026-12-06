@@ -3,6 +3,12 @@
 A small web app with two containers: **web** (Flask) and **redis** (database).
 One command starts both. You install nothing: no Python, no Redis.
 
+## Before you start
+Free port 5000 from Lab 2:
+```bash
+docker rm -f app1
+```
+
 ## Run it
 ```bash
 cd lab3-compose

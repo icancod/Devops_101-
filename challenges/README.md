@@ -16,5 +16,11 @@ docker run -d -p 5000:5000 broken-app
 Read the error messages carefully. They tell you what is wrong.
 Success = the page says "You fixed it!"
 
+Hints, only if you are stuck:
+- A container can crash right after it starts. If `docker ps` shows it as *Up*, wait 3 seconds and check again.
+- `docker ps -a` shows stopped containers too. `docker logs <name>` shows why one stopped.
+- Read the `COMMAND` column of `docker ps`. Does that file exist?
+- The app prints which port it listens on. Does it match your `-p` mapping?
+
 ## 4. Extend the passport
 In `lab3-compose`, add a new field to the form and show it on the welcome page. See that lab's README.

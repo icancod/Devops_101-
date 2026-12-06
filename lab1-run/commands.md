@@ -20,8 +20,9 @@ docker ps
 # 6. Read its logs (refresh the page, then run again)
 docker logs mysite
 
-# 7. Step inside the container
+# 7. Step inside the container (your prompt changes to root@...)
 docker exec -it mysite bash
+# now type these two lines ONE AT A TIME:
 ls /usr/share/nginx/html
 exit
 
@@ -30,6 +31,6 @@ docker stop mysite
 docker rm mysite
 ```
 
-**Try in the whale sidebar:** start another container, right-click it, and use *View Logs*, *Attach Shell* and *Stop*.
+**Try in the Containers panel (box icon in the left sidebar):** start another container, right-click it, and use *View Logs*, *Attach Shell* and *Stop*.
 
 **Think about it:** you never installed nginx. Where did it come from?
