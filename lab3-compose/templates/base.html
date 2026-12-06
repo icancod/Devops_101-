@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#a78bfa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 24px; }
+  .card { background: var(--card); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  label { display:block; margin: 14px 0 6px; font-weight: 600; }
+  input[type=text], select, textarea { width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:var(--text); font: inherit; }
+  input[type=range] { width:100%; }
+  button, .btn { display:inline-block; margin-top:18px; padding:12px 20px; border:0; border-radius:10px; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0f172a; font-weight:700; cursor:pointer; text-decoration:none; font-size:1rem; }
+  .row { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .tag { display:inline-block; background:#334155; border-radius:999px; padding:3px 10px; font-size:.85rem; margin-right:6px; }
+  .foot { color:var(--muted); font-size:.85rem; margin-top:28px; }
+  code { background:#0f172a; padding:2px 6px; border-radius:6px; }
+  table { width:100%; border-collapse: collapse; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid #334155; font-size:.92rem; vertical-align: top; }
+  .big { font-size: 1.6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+{% block content %}{% endblock %}
+<p class="foot">🐳 Served by container <code>{{ host }}</code> · Run <code>docker ps</code> and find this ID.</p>
+</div>
+</body>
+</html>

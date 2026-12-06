@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🌍 All passports</h1>
+<p class="sub">{{ entries|length }} issued on this machine.</p>
+<div class="card">
+  <table>
+    <tr><th>Name</th><th>Team</th><th>Superpower</th><th>Fun fact</th></tr>
+    {% for e in entries %}
+    <tr><td>{{ e.name }}</td><td>{{ e.team }}</td><td>{{ e.superpower }}</td><td>{{ e.fun_fact }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<a class="btn" href="{{ url_for('index') }}">Back</a>
+{% endblock %}

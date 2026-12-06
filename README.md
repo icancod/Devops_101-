@@ -1,4 +1,4 @@
-# Docker Workshop 🐳
+# DevOps 101: Docker Workshop 🐳
 
 Hands-on labs for our DevOps + Docker peer session. Nothing to install: everything runs in your browser.
 
@@ -7,7 +7,7 @@ Hands-on labs for our DevOps + Docker peer session. Nothing to install: everythi
 1. You need a **personal** GitHub account (free). Company-managed accounts won't work with Codespaces.
 2. Click the button below, then **Create new codespace**.
 
-   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/YOUR_USERNAME/YOUR_REPO)
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/icancod/Devops_101)
 
 3. Wait for VS Code to load in your browser (1-3 minutes).
 4. Open the terminal: **Ctrl + `** (backtick) or *Terminal → New Terminal*.
@@ -23,7 +23,7 @@ Hands-on labs for our DevOps + Docker peer session. Nothing to install: everythi
 |---|---|---|
 | 1 | `lab1-run/` | Run ready-made containers |
 | 2 | `lab2-build/` | Build your own image |
-| 3 | `lab3-compose/` | Run two services together |
+| 3 | `lab3-compose/` | Run the DevOps Passport app: web + database together |
 | Challenge | `challenges/` | Fix it, change it, scale it |
 
 Commands for every lab are in [`cheatsheet.md`](cheatsheet.md).

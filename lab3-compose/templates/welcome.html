@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;"></canvas>
+<h1>🎉 Hurray, {{ me.name }}!</h1>
+<p class="sub">You just ran a web app and a database in <strong>two separate containers</strong>, started with <strong>one command</strong>, without installing Python or Redis on your machine. That is Docker. Welcome to DevOps.</p>
+
+<div class="card">
+  <div class="big">{{ me.name }}</div>
+  <p>
+    {% if me.team %}<span class="tag">🏫 {{ me.team }}</span>{% endif %}
+    <span class="tag">{{ me.superpower }}</span>
+    <span class="tag">Docker confidence before: {{ me.confidence }}/5</span>
+  </p>
+  {% if me.fun_fact %}<p>💬 {{ me.fun_fact }}</p>{% endif %}
+  <p class="sub">Issued at {{ me.time }}</p>
+</div>
+
+<div class="card">
+  <strong>What just happened?</strong>
+  <p>Browser → <code>web</code> container (Flask) → <code>redis</code> container → saved in a Docker <strong>volume</strong>.</p>
+  <p>Try it: run <code>docker compose down</code> then <code>docker compose up -d</code>. Your passport is still here. Now try <code>docker compose down -v</code> and see what happens.</p>
+</div>
+
+<div class="card">
+  <strong>All passports on this machine ({{ entries|length }})</strong>
+  <table>
+    <tr><th>Name</th><th>Team</th><th>Superpower</th><th>Time</th></tr>
+    {% for e in entries %}
+    <tr><td>{{ e.name }}</td><td>{{ e.team }}</td><td>{{ e.superpower }}</td><td>{{ e.time }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<a class="btn" href="{{ url_for('index') }}">Add another</a>
+
+<script>
+(function () {
+  var c = document.getElementById('confetti'), x = c.getContext('2d');
+  function size() { c.width = innerWidth; c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  var colors = ['#38bdf8', '#a78bfa', '#f472b6', '#facc15', '#4ade80'];
+  var bits = [];
+  for (var i = 0; i < 140; i++) bits.push({
+    x: Math.random() * c.width, y: -Math.random() * c.height,
+    s: 4 + Math.random() * 6, v: 2 + Math.random() * 3,
+    col: colors[i % colors.length]
+  });
+  var t0 = Date.now();
+  (function tick() {
+    x.clearRect(0, 0, c.width, c.height);
+    bits.forEach(function (b) {
+      b.y += b.v; b.x += Math.sin(b.y / 30);
+      x.fillStyle = b.col; x.fillRect(b.x, b.y, b.s, b.s);
+    });
+    if (Date.now() - t0 < 5000) requestAnimationFrame(tick);
+    else x.clearRect(0, 0, c.width, c.height);
+  })();
+})();
+</script>
+{% endblock %}

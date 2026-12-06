@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🛂 {{ title }}</h1>
+<p class="sub">Fill in your passport to prove you ran a real multi-container app. {{ count }} passport(s) issued on this machine so far.</p>
+<form class="card" method="post" action="{{ url_for('register') }}">
+  <label for="name">Your name *</label>
+  <input type="text" id="name" name="name" maxlength="40" required>
+
+  <label for="team">Team or college</label>
+  <input type="text" id="team" name="team" maxlength="40">
+
+  <label for="superpower">Your DevOps superpower</label>
+  <select id="superpower" name="superpower">
+    {% for s in superpowers %}<option>{{ s }}</option>{% endfor %}
+  </select>
+
+  <label for="confidence">How confident were you with Docker <em>before</em> today? (1 to 5)</label>
+  <input type="range" id="confidence" name="confidence" min="1" max="5" value="1">
+
+  <label for="fun_fact">One fun fact about you</label>
+  <textarea id="fun_fact" name="fun_fact" rows="2" maxlength="120"></textarea>
+
+  <button type="submit">Get my passport 🚀</button>
+</form>
+<a href="{{ url_for('wall') }}">View all passports</a>
+{% endblock %}

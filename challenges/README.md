@@ -15,3 +15,6 @@ docker run -d -p 5000:5000 broken-app
 ```
 Read the error messages carefully. They tell you what is wrong.
 Success = the page says "You fixed it!"
+
+## 4. Extend the passport
+In `lab3-compose`, add a new field to the form and show it on the welcome page. See that lab's README.

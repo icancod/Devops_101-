@@ -1,17 +1,32 @@
-# Lab 3: Two services, one command
+# Lab 3: DevOps Passport 🛂
 
-A Flask web app that counts visits using a Redis database. Two containers, one file.
+A small web app with two containers: **web** (Flask) and **redis** (database).
+One command starts both. You install nothing: no Python, no Redis.
 
+## Run it
 ```bash
 cd lab3-compose
 docker compose up -d
 docker compose ps
 ```
-Open port 5000, refresh a few times and watch the counter go up.
+Open port **5000** from the **Ports** tab, fill in the form and get your passport.
 
+## Explore (do these in order)
+
+1. **Find the container.** The page footer shows a container ID. Run `docker ps` and find it.
+2. **Peek at the logs.** `docker compose logs web`
+3. **Restart test.** Run `docker compose down`, then `docker compose up -d`. Is your passport still there? Why?
+4. **Delete the data.** Run `docker compose down -v`, then `up -d` again. What changed? What does `-v` remove?
+5. **Look inside the compose file.** Where is the name `redis` defined? How does the app find it?
+
+## Challenge: add a field
+Edit `templates/index.html` and `app.py` to add a new question (e.g. "Favorite programming language").
+Rebuild with:
 ```bash
-docker compose logs
-docker compose down
+docker compose up -d --build
 ```
 
-**Think about it:** in `app.py` the app connects to the host called `redis`. Where is that name defined?
+## Clean up
+```bash
+docker compose down -v
+```
