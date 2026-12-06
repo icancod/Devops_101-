@@ -1,0 +1,9 @@
+{
+  "name": "Docker Workshop",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker"]
+    }
+  },
+  "postStartCommand": "docker pull nginx && docker pull python:3.12-slim && docker pull redis:7"
+}
